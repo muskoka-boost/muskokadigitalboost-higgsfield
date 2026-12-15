@@ -1,0 +1,77 @@
+.mdb .console textarea {
+  background: #0c1212;
+  border: var(--line);
+  border-radius: 8px;
+  display: block;
+  color: #fff;
+  padding: 16px;
+  width: 100%;
+  font: inherit;
+  margin: 12px 0 24px;
+  min-height: 110px;
+}
+.mdb .console input[type="checkbox"] {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  margin: 10px 10px 10px 0;
+  accent-color: #f4eee2;
+}
+.mdb .console .actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+.mdb .console .actions button + button {
+  background: transparent;
+  border: var(--line);
+  color: white;
+}
+.mdb .console button {
+  max-width: 100%;
+  font-size: 16px;
+}
+.mdb .report {
+  padding-block: 22px;
+  white-space: pre-line;
+  max-width: 64ch;
+}
+.mdb .report li {
+  margin: 15px 0;
+  list-style: decimal;
+  margin-left: 20px;
+}
+.mdb .console .results {
+  padding: 20px 0;
+  border-top: var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.mdb .console meter {
+  height: 20px;
+  width: 100%;
+}
+.mdb .leads a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mdb .console button:disabled {
+  color: #17201e;
+}
+.mdb .console .split > * {
+  min-width: 0;
+}
+.mdb .console label {
+  margin-bottom: 8px;
+}
+.mdb .console input[type="range"] {
+  padding: 0;
+  accent-color: #f4eee2;
+}
+.mdb .console .results strong {
+  display: block;
+  font-size: clamp(26px, 3vw, 48px);
+  letter-spacing: -0.04em;
+}

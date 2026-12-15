@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "privacy",
+    "title": "Privacy Policy",
+    "intro": "Last updated July 29, 2026",
+    "body": "",
+    "g": 4,
+    "rows": [
+      [
+        "Information we collect",
+        "When you submit our contact form, we collect the information you provide, such as your name, email address, selected service, and business goals."
+      ],
+      [
+        "How we use it",
+        "We use this information to respond to your request, discuss potential services, prepare proposals, and maintain reasonable business records. We do not sell your personal information."
+      ],
+      [
+        "Service providers",
+        "Our website host and form-processing provider may process submissions on our behalf. Their handling of information is governed by their own privacy terms and applicable law."
+      ],
+      [
+        "Analytics and campaign information",
+        "If analytics is enabled, the website may collect limited usage and campaign-attribution information so we can understand which pages and marketing sources lead to inquiries. Analytics is activated only after a production account is configured."
+      ],
+      [
+        "Retention and your choices",
+        "We retain inquiries only as long as reasonably necessary for business and legal purposes. You may request access, correction, or deletion by emailing asuter@muskokadigitalboost.ca."
+      ],
+      [
+        "Policy updates",
+        "We may update this policy as our services or legal obligations change. The current revision date will always appear above."
+      ]
+    ]
+  },
+  {
+    "slug": "terms",
+    "title": "Website Terms",
+    "intro": "Last updated July 6, 2026",
+    "body": "",
+    "g": 4,
+    "rows": [
+      [
+        "General information",
+        "This website provides general information about MuskokaDigitalBoost and its services. Website content is not a binding offer or guarantee of results."
+      ],
+      [
+        "Pricing and project scope",
+        "Displayed prices are starting points in Canadian dollars. Final pricing, deliverables, timelines, payment terms, and responsibilities are established in a separate written proposal or agreement."
+      ],
+      [
+        "Intellectual property",
+        "Unless otherwise stated, the site design, copy, graphics, and branding are owned by MuskokaDigitalBoost and may not be reproduced without permission."
+      ],
+      [
+        "Availability and liability",
+        "We work to keep this website accurate and available, but it may contain errors or experience interruptions. To the extent permitted by law, we are not responsible for losses caused solely by reliance on this website."
+      ],
+      [
+        "Contact",
+        "Questions about these terms can be sent to asuter@muskokadigitalboost.ca."
+      ]
+    ]
+  },
+  {
+    "slug": "faq",
+    "title": "FAQ",
+    "intro": "Frequently asked questions",
+    "body": "",
+    "g": 4,
+    "rows": [
+      [
+        "What kinds of businesses do you work with?",
+        "We work with resorts, cottage rentals, hospitality operators, retailers, contractors, trades, and other local businesses across Muskoka and Simcoe County."
+      ],
+      [
+        "Can you improve an existing website?",
+        "Yes. We can assess the current website and recommend whether focused content, design, SEO, or conversion improvements would be enough\u2014or whether a rebuild makes more sense."
+      ],
+      [
+        "How much does a website cost?",
+        "The homepage lists current starting prices in Canadian dollars. Final pricing is confirmed after the page count, content, functionality, integrations, and support requirements are understood."
+      ],
+      [
+        "How long does a website project take?",
+        "The timeline depends on scope, feedback, content readiness, and technical requirements. A proposed schedule is provided with the project scope rather than promising the same deadline for every build."
+      ],
+      [
+        "Do I need to provide the website content?",
+        "Content responsibilities are agreed before work begins. Existing material can be reviewed and reorganized, while new copy or photography can be included in the scope when required."
+      ],
+      [
+        "How many revisions are included?",
+        "Revision stages and approval points are defined in the proposal so both sides know when feedback is expected and what is included."
+      ],
+      [
+        "Will I own my website?",
+        "Ownership, hosting, platform access, licensing, and handoff responsibilities are confirmed clearly in the project agreement before work begins."
+      ],
+      [
+        "Can you host and maintain the website?",
+        "Yes. Hosting, monitoring, backups, updates, and ongoing support can be scoped through a maintenance plan appropriate for the platform."
+      ],
+      [
+        "Do you guarantee Google rankings or advertising results?",
+        "No responsible provider can guarantee a particular ranking or business outcome. Work is based on sound technical, content, campaign, and measurement practices, with performance reviewed using real data."
+      ],
+      [
+        "Do you work outside Muskoka?",
+        "Yes. The studio is based in Orillia, serves Muskoka and Simcoe County, and can work with suitable businesses elsewhere in Ontario."
+      ],
+      [
+        "Bring the goal. We\u2019ll help clarify the scope.",
+        "A useful strategy conversation starts with what the business needs customers to understand and do."
+      ]
+    ]
+  }
+]

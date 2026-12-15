@@ -1,0 +1,369 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "lenis/dist/lenis.css";
+@font-face {
+  font-family: Inter;
+  src: url("/mdb-work/Inter-400.woff2");
+}
+body {
+  margin: 0;
+  background: #0c1212;
+}
+.mdb {
+  background: #0c1212;
+  color: #f0f2ee;
+  font:
+    400 17px/1.5 "Geist Variable",
+    sans-serif;
+  --line: 1px solid #ffffff32;
+  overflow-wrap: anywhere;
+}
+.mdb * {
+  box-sizing: border-box;
+}
+.mdb a {
+  color: inherit;
+  text-decoration: none;
+}
+.mdb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.mdb p {
+  font:
+    400 17px/1.65 Inter,
+    sans-serif;
+  color: #c8d2cf;
+  margin: 16px 0;
+  max-width: 60ch;
+}
+.mdb header,
+.mdb header a:first-child,
+.mdb nav,
+.pair,
+.tabs,
+.rowlink {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.mdb header {
+  background: #0c1212ed;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 73px;
+  padding: 0 5%;
+  justify-content: space-between;
+  border-bottom: var(--line);
+  font-size: 15px;
+  backdrop-filter: blur(18px);
+}
+.mdb header a:first-child {
+  gap: 12px;
+  font-weight: 600;
+}
+.mdb header img {
+  width: 66px;
+}
+.mdb header button,
+.mdb .scroll-scrub__route {
+  display: none;
+}
+.mdb .call {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: var(--line);
+}
+.mdb .scroll-scrub__copy {
+  width: min(90vw, 1080px);
+  pointer-events: auto;
+}
+.mdb .scroll-scrub__title,
+.mdb h2,
+.reading h1 {
+  font:
+    600 clamp(46px, 6.4vw, 102px)/1.01 "Geist Variable",
+    sans-serif;
+  letter-spacing: -0.065em;
+  max-width: 19ch;
+  text-wrap: balance;
+  margin: 0 0 26px;
+}
+.mdb .scroll-scrub__body {
+  color: #fff;
+  max-width: 46ch;
+  font-size: clamp(17px, 1.35vw, 23px);
+}
+.mdb .scroll-scrub__chapter-pin {
+  background:
+    linear-gradient(90deg, #040c0dbb, transparent), linear-gradient(0deg, #07100e66, transparent);
+}
+.pair,
+.tabs {
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+.pair a:first-child,
+.console button {
+  display: inline-block;
+  background: white;
+  color: #0c1212;
+  padding: 15px 23px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.mdb button,
+.mdb summary {
+  cursor: pointer;
+  font: inherit;
+}
+.mdb button:active,
+.pair a:active {
+  transform: scale(0.97);
+}
+.mdb .block,
+.reading {
+  padding: clamp(65px, 7vw, 125px) 6vw;
+  max-width: 1530px;
+  margin: auto;
+  border-bottom: var(--line);
+  scroll-margin-top: 65px;
+}
+.mdb h2,
+.reading h1 {
+  font-size: clamp(40px, 5vw, 78px);
+  max-width: 24ch;
+}
+.mdb h3 {
+  font-size: clamp(24px, 2.2vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin: 20px 0 10px;
+}
+.tabs button {
+  color: #bcc8c4;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 9px 0;
+}
+.tabs button[aria-pressed="true"] {
+  color: white;
+  border-color: white;
+}
+.gallery,
+.fields,
+.guide,
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 30px;
+}
+.gallery article {
+  min-width: 0;
+}
+.gallery img,
+.gallery video {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  transition: transform 0.4s;
+}
+.gallery img:hover {
+  transform: translateY(-6px);
+}
+.gallery article a:last-child,
+.talk,
+.console a,
+.mdb footer a {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.f0 article:first-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+.gallery:not(.f0) {
+  display: flex;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  padding: 10px 0 30px;
+}
+.gallery:not(.f0) article {
+  flex: 0 0 min(78vw, 365px);
+  scroll-snap-align: start;
+}
+.rowlink,
+.guide a,
+.mdb details {
+  border-top: var(--line);
+  padding: 24px 0;
+  justify-content: space-between;
+  transition: padding 0.25s;
+}
+.rowlink:hover,
+.guide a:hover {
+  padding-left: 10px;
+}
+.rowlink strong {
+  font-size: clamp(22px, 2.2vw, 36px);
+  letter-spacing: -0.04em;
+  flex: 1;
+}
+.rowlink span {
+  flex: 1;
+  color: #cad4d0;
+}
+.console {
+  padding: clamp(22px, 4vw, 60px);
+  background: #17201e;
+  border-radius: 8px;
+  margin-bottom: 65px;
+}
+.console label {
+  display: block;
+  min-width: 0;
+}
+.console input,
+.console select {
+  display: block;
+  font-size: 16px;
+  color: white;
+  padding: 14px;
+  background: #0c1212;
+  border: var(--line);
+  border-radius: 8px;
+  width: 100%;
+  margin: 10px 0 22px;
+}
+.fields {
+  gap: 10px 20px;
+}
+.console form {
+  max-width: 810px;
+}
+.talk {
+  display: inline-block;
+  margin-top: 26px;
+}
+.split h3,
+.mdb small {
+  font-family: "Geist Mono Variable", monospace;
+  color: #f4eee2;
+}
+.guide {
+  row-gap: 0;
+}
+.reading article {
+  padding: 9vh 0;
+}
+.reading h1 {
+  margin-top: 30px;
+}
+.mdb footer.block {
+  background:
+    linear-gradient(90deg, #0c1212ff, #0c1212af),
+    url(/mdb-work/lake.webp) center/cover;
+  padding-bottom: 145px;
+}
+.mdb footer h2 {
+  margin-top: 30px;
+}
+.mdb footer > a {
+  display: inline-block;
+  margin: 28px 0;
+  font-size: 26px;
+}
+.mdb :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+@media (max-width: 990px) {
+  .mdb header button {
+    display: block;
+    background: none;
+    color: white;
+    border: 0;
+  }
+  .mdb header nav {
+    display: none;
+  }
+  .mdb nav.open {
+    display: grid;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: #0c1212;
+    padding: 28px;
+  }
+  .mdb .call {
+    position: fixed;
+    top: calc(100dvh - 66px);
+    right: 14px;
+    background: white;
+    color: #0c1212;
+    font-weight: 600;
+    box-shadow: 0 5px 15px #0004;
+  }
+  .gallery,
+  .f0 article:first-child,
+  .guide,
+  .split {
+    display: block;
+  }
+  .gallery article {
+    margin-bottom: 38px;
+  }
+  .guide a {
+    display: block;
+  }
+  .tabs {
+    gap: 8px 19px;
+  }
+  .rowlink {
+    flex-wrap: wrap;
+  }
+  .rowlink span {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .mdb header img {
+    width: 48px;
+  }
+  .mdb header {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .mdb .scroll-scrub__title {
+    font-size: clamp(39px, 9vw, 72px);
+  }
+  .mdb .scroll-scrub__copy {
+    width: 100%;
+  }
+  .pair {
+    gap: 14px;
+    font-size: 15px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .mdb .scroll-scrub__chapter-pin {
+    padding: 95px 6%;
+  }
+  .mdb header {
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mdb * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
