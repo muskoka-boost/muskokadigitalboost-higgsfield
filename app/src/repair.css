@@ -202,3 +202,5 @@ html { scroll-padding-top:80px; }
     margin-bottom: 12px;
   }
 }
+
+.reading article section h2,.reading article aside h2{font-size:clamp(25px,3vw,38px);line-height:1.25;letter-spacing:-.035em;margin-top:32px}

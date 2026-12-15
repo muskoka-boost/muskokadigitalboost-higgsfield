@@ -7,18 +7,22 @@ import { pages, groups } from "../directory";
 
 import "../mdb.css";
 import { SiteLinks } from "../site-links";
-import {BookingTracker} from '../leads';
+import { BookingTracker, Inquiry } from "../leads";
+import { ProofStrip, Pricing, Process, QuickFAQ } from "../conversion";
+import "../conversion.css";
+import { pageHead } from "../seo";
 import { Founder, Testimonials } from "../proof";
 import { studies } from "../cases";
 import "../repair.css";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex,nofollow" },
+      ...pageHead("/").meta,
       { name: "theme-color", content: scrollScrubTheme.background },
     ],
     links: [
-      { rel: "manifest", href: "/site.webmanifest" },
+      ...pageHead("/").links,
+      { rel: "manifest", href: "/site.webmanifest", crossOrigin: "use-credentials" },
       { rel: "apple-touch-icon", href: "/icon180.png" },
     ],
     scripts: [
@@ -93,7 +97,9 @@ function Work() {
   const [filter, F] = useState(0);
   return (
     <section className="block" id="work">
-      <h2>What happens after the click?</h2>
+      <small>Selected website projects</small>
+      <h2>See how local businesses show up online.</h2>
+      <p>Explore the challenge, the design decisions and the customer journey. Each website project links to a detailed case study and the live business.</p>
       <div className="tabs">
         {["Websites", "Advertising", "Reels", "Social", "Search & leads"].map((a, i) => (
           <button key={a} aria-pressed={filter === i} onClick={() => F(i)}>
@@ -140,7 +146,7 @@ function Work() {
                     />
                   ) : (
                     <a href={path + id + ".webp"} target="_blank" rel="noreferrer">
-                      <img src={path + id + ".webp"} alt={name + " • enlarge"} loading="lazy" />
+                      <img src={path + id + ".webp"} alt={name + " website or campaign preview; select to enlarge"} loading="lazy" width={1600} height={900} />
                     </a>
                   )}
                   <div>
@@ -171,6 +177,7 @@ function Work() {
 function Home() {
   const [group, G] = useState(1);
   const [menu, M] = useState(false);
+  const [report, setReport] = useState({ source: "Direct", summary: "" });
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let off = false,
@@ -204,7 +211,8 @@ function Home() {
     };
   }, []);
   return (
-    <main className="mdb">
+    <main className="mdb" id="main-content">
+      <a className="skipLink" href="#work">Skip to main content</a>
       <header
         onKeyDown={(e) => {
           if (e.key === "Escape") {
@@ -217,7 +225,7 @@ function Home() {
         }}
       >
         <a href="/">
-          <img src={path + "logo.webp"} alt="MDB" />
+          <img src={path + "logo.webp"} alt="MDB" width={66} height={32} />
           Muskoka Digital Boost
         </a>
         <button aria-controls="mainNav" onClick={() => M(!menu)} aria-expanded={menu}>
@@ -226,32 +234,46 @@ function Home() {
         <nav id="mainNav" aria-label="Main" className={menu ? "open" : ""} onClick={() => M(false)}>
           <a href="#work">Work</a>
           <a href="#services">Services</a>
-          <a href="#tools">Audit & pricing</a>
-          <a href="#guides">Local guides</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#process">How it works</a>
           <a href="#studio">About</a>
           <a href="/faq">FAQ</a>
           <a className="mobileBook" href={book}>
-            Book a Strategy Call
+            Request a Strategy Call
           </a>
         </nav>
         <a className="call" href={book}>
-          Book a Strategy Call
+          Request a Strategy Call
         </a>
       </header>
       <ScrollScrub scenes={scrollScrubScenes} theme={scrollScrubTheme} />
+      <ProofStrip />
       <Work />
       <BookingTracker />
       <Testimonials />
       <section className="block" id="services">
-        <h2>From discovery to follow-up.</h2>
-        {pages.slice(0, 7).map((p) => (
+        <small>Built around your next priority</small><h2>A better website. A clearer path to customers.</h2>
+        {pages.slice(0, 3).map((p) => (
           <a key={p.slug} href={"/" + p.slug} className="rowlink">
             <strong>{p.title}</strong>
             <span>{p.intro}</span>↗
           </a>
         ))}
+        <details className="moreServices"><summary>Social media, video, branding and lead automation</summary>
+          {pages.slice(3, 7).map(p => <a key={p.slug} className="rowlink" href={"/" + p.slug}><strong>{p.title}</strong><span>{p.intro}</span>↗</a>)}
+        </details>
       </section>
-      <Tools />
+      <Process />
+      <Pricing />
+      <Founder />
+      <QuickFAQ />
+      <section className="block secondaryTools" aria-label="Planning tools">
+        <details><summary>Explore free audit and planning tools</summary>
+          <p>Check your website or explore an estimate before sending an inquiry. These tools provide planning guidance; they do not guarantee results.</p>
+          <Tools onReport={setReport} />
+        </details>
+      </section>
+      <Inquiry source={report.source} summary={report.summary} />
       <section id="guides" className="block">
         <h2>Local marketing guides.</h2>
         <div className="tabs">
@@ -280,11 +302,10 @@ function Home() {
             ))}
         </div>
       </section>
-      <Founder />
       <footer className="block">
         <small>Orillia, Ontario</small>
         <h2>Let’s talk about your business.</h2>
-        <a href={book}>Book a Strategy Call ↗</a>
+        <a href={book}>Request a Strategy Call ↗</a>
         <p>
           <a href="mailto:asuter@muskokadigitalboost.ca">asuter@muskokadigitalboost.ca</a>
         </p>

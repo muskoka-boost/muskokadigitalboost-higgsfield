@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { book } from "./scroll-scrub-scenes";
-import { count, Inquiry } from "./leads";
+import { count } from "./leads";
 const cash = (x: number) =>
   x.toLocaleString("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
 const plans = ["Local Visibility", "Growth Engine", "Market Leader"],
@@ -40,7 +40,7 @@ const names = [
   "Monthly fee ($)",
   "Monthly ad spend ($)",
 ];
-export function Tools() {
+export function Tools({ onReport }: { onReport?: (report: { source: string; summary: string }) => void }) {
   const [tab, T] = useState(0),
     [text, R] = useState(""),
     [kind, K] = useState("Direct"),
@@ -68,6 +68,7 @@ export function Tools() {
   function result(type: string, body: string) {
     R(body);
     K(type);
+    onReport?.({ source: type, summary: body });
     count(type);
   }
   const total = (idx: 1 | 2) =>
@@ -465,37 +466,15 @@ export function Tools() {
                 >
                   Download report
                 </button>
-                <a href={book}>Include in a test inquiry ↓</a>
+                <a href={book}>Include with my inquiry ↓</a>
               </div>
             </div>
           )}
           <a className="talk" href={book}>
-            Book a Strategy Call · test mode ↗
+            Request a Strategy Call ↗
           </a>
         </div>
-        <h3>Monthly support</h3>
-        {plans.map((p, i) => (
-          <details key={p}>
-            <summary>
-              {p} · from {cash(prices[i]!)} CAD
-            </summary>
-            <p>
-              {
-                [
-                  "Local SEO, profile improvements, website updates and four social posts.",
-                  "One Google Ads campaign, local search, eight posts and lead tracking.",
-                  "Multi-channel campaigns, two articles, twelve or more posts and lead routing.",
-                ][i]
-              }
-            </p>
-          </details>
-        ))}
-        <p>
-          Advertising spend, hosting and third-party costs are separate.{" "}
-          <a href="https://muskokadigitalboost.ca/#pricing">Full pricing ↗</a>
-        </p>
       </section>
-      <Inquiry source={kind} summary={text} />
     </>
   );
 }

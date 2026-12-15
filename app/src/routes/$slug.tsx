@@ -1,3 +1,4 @@
+import { pageHead } from "../seo";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { pages, groups } from "../directory";
 import { book } from "../scroll-scrub-scenes";
@@ -15,10 +16,11 @@ export const Route = createFileRoute("/$slug")({
     return p;
   },
   head: ({ loaderData: p }) => ({
+    links: pageHead("/" + (p?.slug ?? "")).links,
     meta: [
       { title: `${p?.title} | Muskoka Digital Boost` },
       { name: "description", content: p?.intro },
-      { name: "robots", content: "noindex,nofollow" },
+      ...pageHead("/" + (p?.slug ?? "")).meta,
     ],
   }),
   component: Page,
@@ -45,7 +47,7 @@ function Page() {
               </details>
             ) : (
               <section key={q}>
-                <h3>{q}</h3>
+                <h2>{q}</h2>
                 <p>{a}</p>
               </section>
             ),
@@ -55,19 +57,19 @@ function Page() {
         )}
         {p.slug === "privacy" && (
           <aside>
-            <h3>Using this review site</h3>
+            <h2>Website tools and inquiries</h2>
             <p>
               The optional website check sends the submitted page address without query parameters
-              to Google PageSpeed. The service area map loads from OpenStreetMap. This review site stores fictional test requests, optional attached results and unsent confirmation previews in a private inbox. Do not enter real personal information. First-party daily counters record completed reports, saved estimates, saved scenarios, plan matches and booking clicks without storing visitor identifiers. No marketing pixels are used.
+              to Google PageSpeed. The service area map loads from OpenStreetMap. Contact requests are sent to Formspree, the same form-processing service used by our main website. We receive the details you submit and any planning results you choose to attach, so we can respond to your inquiry. An inquiry does not book an appointment. First-party daily counters record completed reports, saved estimates, saved scenarios, plan matches and booking clicks without storing visitor identifiers. No marketing pixels are used.
             </p>
           </aside>
         )}
         <div className="pair">
-          <a href={book}>Book a Strategy Call</a>
+          <a href={book}>Request a Strategy Call</a>
           <a href="/#work">Explore work ↓</a>
         </div>
       </article>
-      {p.g !== 4 && <h3>Related reading</h3>}
+      {p.g !== 4 && <h2>Related reading</h2>}
       {pages
         .filter((a) => a.g === p.g && a.slug !== p.slug)
         .slice(0, 3)

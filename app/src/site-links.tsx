@@ -5,7 +5,8 @@ export function SiteLinks() {
       <a href="/">Home</a>
       <a href="/#work">Work</a>
       <a href="/#services">Services</a>
-      <a href="/#tools">Audit & pricing</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#tools">Planning tools</a>
       <a href="/#guides">Local guides</a>
       <a href="/faq">FAQ</a>
       <a href="/privacy">Privacy Policy</a>

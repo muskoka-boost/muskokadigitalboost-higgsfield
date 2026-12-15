@@ -1,4 +1,5 @@
 import "./lib/error-capture";
+import { isProductionHost } from "./seo";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -42,7 +43,12 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const original = await handler.fetch(request, env, ctx);
+      const response = new Response(original.body, original);
+      const path = new URL(request.url).pathname;
+      if (!isProductionHost(request.url) || /^\/(?:inbox|app|api)(?:\/|$)/.test(path)) {
+        response.headers.set("X-Robots-Tag", "noindex, nofollow");
+      }
       return applySecurityHeaders(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);

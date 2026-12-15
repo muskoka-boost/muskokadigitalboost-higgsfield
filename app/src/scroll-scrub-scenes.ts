@@ -11,18 +11,19 @@ const path = "/assets/world/scene-01";
 export const scrollScrubScenes: ScrollScrubScene[] = [
   {
     id: "shore",
-    scroll: 2.3,
+    scroll: 1.35,
     label: "Home",
     clip: path + ".mp4",
     mobileClip: path + "-mobile.mp4",
     poster: path + "-poster.webp",
     mobilePoster: path + "-mobile-poster.webp",
-    title: "Great businesses deserve to be found.",
-    body: "We build websites and run local search campaigns that help Muskoka and Simcoe County businesses win inquiries.",
+    kicker: "Web design & local marketing · Muskoka + Simcoe County",
+    title: "Websites that turn local interest into inquiries.",
+    body: "Website design, local SEO and Google Ads for trades, hospitality and service businesses. Based in Orillia, working across Muskoka and Simcoe County.",
     actions: el(
       "div",
       { className: "pair" },
-      el("a", { href: book }, "Book a Strategy Call"),
+      el("a", { href: book }, "Request a Strategy Call"),
       el("a", { href: "#work" }, "Explore work ↓"),
     ),
   },
