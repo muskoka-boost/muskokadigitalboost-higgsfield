@@ -10,8 +10,11 @@ export function count(event: string) {
 }
 export function BookingTracker() {
   useEffect(() => {
+    if (isStaticSite) return;
+    const inquiryPath = pagePath("/#inquiry");
     function click(e: MouseEvent) {
-      if (e.target instanceof Element && e.target.closest('a[href={pagePath("/#inquiry")}]')) count("Booking click");
+      if (!(e.target instanceof Element)) return;
+      if (e.target.closest("a")?.getAttribute("href") === inquiryPath) count("Booking click");
     }
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);
