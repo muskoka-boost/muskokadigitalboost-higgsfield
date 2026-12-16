@@ -1,0 +1,16 @@
+{
+  "name": "Muskoka Digital Boost private preview",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "node",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "Private website preview",
+      "onAutoForward": "openBrowser",
+      "requireLocalPort": true
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/build-preview.sh",
+  "postStartCommand": "bash .devcontainer/start-preview.sh",
+  "waitFor": "postStartCommand"
+}
