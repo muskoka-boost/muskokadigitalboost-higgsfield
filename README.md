@@ -1,5 +1,3 @@
 # Muskoka Digital Boost
 
-[Open the public website](https://muskoka-boost.github.io/muskokadigitalboost-higgsfield/).
-
-GitHub Pages publishes the public pages from `main`. The inquiry form uses Formspree. The Higgsfield review inbox is outside the public deployment.
+This repository contains the website source for authorized collaborators. GitHub Pages has been unpublished and its publishing workflow is disabled.
