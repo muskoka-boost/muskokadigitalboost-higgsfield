@@ -1,3 +1,4 @@
+import { isStaticSite, pagePath } from "../site-path";
 import { pageHead } from "../seo";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { pages, groups } from "../directory";
@@ -30,7 +31,7 @@ function Page() {
   return (
     <main className="mdb reading">
       <BookingTracker />
-      <a href="/">← Muskoka Digital Boost</a>
+      <a href={pagePath("/")}>← Muskoka Digital Boost</a>
       <article>
         <small>{groups[p.g]}</small>
         <h1>
@@ -60,13 +61,13 @@ function Page() {
             <h2>Website tools and inquiries</h2>
             <p>
               The optional website check sends the submitted page address without query parameters
-              to Google PageSpeed. The service area map loads from OpenStreetMap. Contact requests are sent to Formspree, the same form-processing service used by our main website. We receive the details you submit and any planning results you choose to attach, so we can respond to your inquiry. An inquiry does not book an appointment. First-party daily counters record completed reports, saved estimates, saved scenarios, plan matches and booking clicks without storing visitor identifiers. No marketing pixels are used.
+              to Google PageSpeed. The service area map loads from OpenStreetMap. Contact requests are sent to Formspree, the same form-processing service used by our main website. We receive the details you submit and any planning results you choose to attach, so we can respond to your inquiry. An inquiry does not book an appointment. {!isStaticSite && " First-party daily counters record completed reports, saved estimates, saved scenarios, plan matches and booking clicks without storing visitor identifiers."} No marketing pixels are used.
             </p>
           </aside>
         )}
         <div className="pair">
           <a href={book}>Request a Strategy Call</a>
-          <a href="/#work">Explore work ↓</a>
+          <a href={pagePath("/#work")}>Explore work ↓</a>
         </div>
       </article>
       {p.g !== 4 && <h2>Related reading</h2>}
@@ -74,7 +75,7 @@ function Page() {
         .filter((a) => a.g === p.g && a.slug !== p.slug)
         .slice(0, 3)
         .map((a) => (
-          <a className="rowlink" key={a.slug} href={"/" + a.slug}>
+          <a className="rowlink" key={a.slug} href={pagePath("/" + a.slug)}>
             {a.title} ↗
           </a>
         ))}

@@ -1,3 +1,4 @@
+import { pagePath, sitePath } from "../site-path";
 import { createFileRoute } from "@tanstack/react-router";
 import { ScrollScrub } from "@/components/scroll-scrub/scroll-scrub";
 import { scrollScrubScenes, scrollScrubTheme, book } from "../scroll-scrub-scenes";
@@ -22,8 +23,8 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       ...pageHead("/").links,
-      { rel: "manifest", href: "/site.webmanifest", crossOrigin: "use-credentials" },
-      { rel: "apple-touch-icon", href: "/icon180.png" },
+      { rel: "manifest", href: sitePath("/site.webmanifest"), crossOrigin: "use-credentials" },
+      { rel: "apple-touch-icon", href: sitePath("/icon180.png") },
     ],
     scripts: [
       {
@@ -41,7 +42,7 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-const path = "/mdb-work/";
+const path = sitePath("/mdb-work/");
 const pieces = [
   [
     "glass",
@@ -155,7 +156,7 @@ function Work() {
                     {url && (
                       <div className="projectActions">
                         <a
-                          href={"/case-studies/" + studies[i]!.slug}
+                          href={pagePath("/case-studies/" + studies[i]!.slug)}
                           aria-label={"Read case study: " + name}
                         >
                           Read case study →
@@ -224,7 +225,7 @@ function Home() {
           if (!e.currentTarget.contains(e.relatedTarget)) M(false);
         }}
       >
-        <a href="/">
+        <a href={pagePath("/")}>
           <img src={path + "logo.webp"} alt="MDB" width={66} height={32} />
           Muskoka Digital Boost
         </a>
@@ -237,7 +238,7 @@ function Home() {
           <a href="#pricing">Pricing</a>
           <a href="#process">How it works</a>
           <a href="#studio">About</a>
-          <a href="/faq">FAQ</a>
+          <a href={pagePath("/faq")}>FAQ</a>
           <a className="mobileBook" href={book}>
             Request a Strategy Call
           </a>
@@ -254,13 +255,13 @@ function Home() {
       <section className="block" id="services">
         <small>Built around your next priority</small><h2>A better website. A clearer path to customers.</h2>
         {pages.slice(0, 3).map((p) => (
-          <a key={p.slug} href={"/" + p.slug} className="rowlink">
+          <a key={p.slug} href={pagePath("/" + p.slug)} className="rowlink">
             <strong>{p.title}</strong>
             <span>{p.intro}</span>↗
           </a>
         ))}
         <details className="moreServices"><summary>Social media, video, branding and lead automation</summary>
-          {pages.slice(3, 7).map(p => <a key={p.slug} className="rowlink" href={"/" + p.slug}><strong>{p.title}</strong><span>{p.intro}</span>↗</a>)}
+          {pages.slice(3, 7).map(p => <a key={p.slug} className="rowlink" href={pagePath("/" + p.slug)}><strong>{p.title}</strong><span>{p.intro}</span>↗</a>)}
         </details>
       </section>
       <Process />
@@ -296,7 +297,7 @@ function Home() {
           {pages
             .filter((p) => p.g === group)
             .map((p) => (
-              <a key={p.slug} href={"/" + p.slug}>
+              <a key={p.slug} href={pagePath("/" + p.slug)}>
                 {p.title} ↗
               </a>
             ))}

@@ -1,3 +1,4 @@
+import { pagePath, sitePath } from "../site-path";
 import { pageHead } from "../seo";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { studies } from "../cases";
@@ -29,15 +30,15 @@ function Project() {
   const { s, next, proof } = Route.useLoaderData();
   return (
     <main className="mdb reading study">
-      <a href="/#work">← All projects</a>
+      <a href={pagePath("/#work")}>← All projects</a>
       <article>
         <small>Website design / {s.sector}</small>
         <h1>{s.name}</h1>
         <h2>{s.title}</h2>
         <p>{s.intro}</p>
         <figure>
-          <a href={"/mdb-work/" + s.image + ".webp"} target="_blank" rel="noreferrer">
-            <img src={"/mdb-work/" + s.image + ".webp"} alt={s.alt} />
+          <a href={sitePath("/mdb-work/" + s.image + ".webp")} target="_blank" rel="noreferrer">
+            <img src={sitePath("/mdb-work/" + s.image + ".webp")} alt={s.alt} />
           </a>
           <figcaption>
             <span>Homepage · Select to enlarge</span>
@@ -67,7 +68,7 @@ function Project() {
         </aside>
         <div className="pair">
           <a href={book}>Request a Strategy Call</a>
-          <a href={"/case-studies/" + next.slug}>Next: {next.name} →</a>
+          <a href={pagePath("/case-studies/" + next.slug)}>Next: {next.name} →</a>
         </div>
       </article>
       <SiteLinks />

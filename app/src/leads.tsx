@@ -1,6 +1,8 @@
+import { pagePath, isStaticSite } from "./site-path";
 import { useState, useRef, useEffect } from "react";
 import "./leads.css";
 export function count(event: string) {
+  if (isStaticSite) return;
   void fetch("/api/review", {
     method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "count", event }),
@@ -9,7 +11,7 @@ export function count(event: string) {
 export function BookingTracker() {
   useEffect(() => {
     function click(e: MouseEvent) {
-      if (e.target instanceof Element && e.target.closest('a[href="/#inquiry"]')) count("Booking click");
+      if (e.target instanceof Element && e.target.closest('a[href={pagePath("/#inquiry")}]')) count("Booking click");
     }
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);
@@ -73,7 +75,7 @@ export function Inquiry({ source, summary }: { source: string; summary: string }
       <label>What would you like to improve? <span aria-hidden="true">*</span><textarea name="message" required maxLength={3500} aria-describedby="inquiry-help" /></label>
       <p id="inquiry-help">Tell us what you do, where you work and what you’d like more customers to do. Fields marked * are required.</p>
       {summary && <div className="attachReport"><label><input type="checkbox" name="attach" /> Include my planning-tool results</label><details><summary>Review the results</summary><p>{summary}</p></details></div>}
-      <p className="consent">By sending this request, you agree we may contact you about it. Your details are processed by Formspree. <a href="/privacy">Read our privacy policy</a>.</p>
+      <p className="consent">By sending this request, you agree we may contact you about it. Your details are processed by Formspree. <a href={pagePath("/privacy")}>Read our privacy policy</a>.</p>
       <button type="submit" disabled={busy}>{busy ? "Sending…" : "Request a Strategy Call →"}</button>
       <p ref={errorRef} tabIndex={-1} role="alert" className="formError">{error}</p>
     </form>}

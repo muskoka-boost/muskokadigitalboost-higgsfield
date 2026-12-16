@@ -1,3 +1,4 @@
+import { pagePath } from "./site-path";
 import { book } from "./scroll-scrub-scenes";
 
 const plans = [
@@ -51,6 +52,6 @@ export function QuickFAQ() {
     <details><summary>Can you improve my existing website?</summary><p>Yes. We can assess the current site and recommend focused improvements or a rebuild, depending on the business goal.</p></details>
     <details><summary>Do I need a monthly plan?</summary><p>No. A one-time website or focused project can stand alone. Ongoing support is scoped separately.</p></details>
     <details><summary>What will the first conversation cover?</summary><p>Your business, what customers need to do, your current website and the scope and budget that make sense. Sending a request does not commit you to a project.</p></details>
-    <a className="textLink" href="/faq">Read all frequently asked questions →</a>
+    <a className="textLink" href={pagePath("/faq")}>Read all frequently asked questions →</a>
   </section>;
 }

@@ -1,13 +1,14 @@
+import { pagePath, sitePath } from "./site-path";
 import { createElement as el } from "react";
 import type { ScrollScrubScene } from "@/components/scroll-scrub/scroll-scrub";
-export const book = "/#inquiry";
+export const book = pagePath("/#inquiry");
 export const scrollScrubTheme = {
   accent: "#f4eee2",
   ink: "#ffffff",
   background: "#0c1212",
   muted: "#f0f2ee",
 };
-const path = "/assets/world/scene-01";
+const path = sitePath("/assets/world/scene-01");
 export const scrollScrubScenes: ScrollScrubScene[] = [
   {
     id: "shore",

@@ -1,3 +1,4 @@
+import { pagePath } from "../site-path";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -143,7 +144,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             Try again
           </button>
-          <a href="/" className={button({ variant: "outline", size: "md" })}>
+          <a href={pagePath("/")} className={button({ variant: "outline", size: "md" })}>
             Go home
           </a>
         </div>
